@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Mylene Thayna de Lima Nunes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50:  #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --teal-800: #085041;
+      --blue-50:  #E6F1FB;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --purple-50:  #EEEDFE;
+      --purple-600: #534AB7;
+      --purple-800: #3C3489;
+      --amber-50:  #FAEEDA;
+      --amber-600: #854F0B;
+      --amber-800: #633806;
+      --green-50:  #EAF3DE;
+      --green-600: #3B6D11;
+      --gray-50:  #F1EFE8;
+      --gray-100: #D3D1C7;
+      --gray-200: #B4B2A9;
+      --gray-400: #888780;
+      --gray-600: #5F5E5A;
+      --gray-800: #444441;
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --border: rgba(0,0,0,0.10);
+      --border-mid: rgba(0,0,0,0.18);
+      --text-primary: #1A1A18;
+      --text-secondary: #5F5E5A;
+      --text-muted: #888780;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1A1A18;
+        --surface: #242422;
+        --border: rgba(255,255,255,0.10);
+        --border-mid: rgba(255,255,255,0.18);
+        --text-primary: #F1EFE8;
+        --text-secondary: #B4B2A9;
+        --text-muted: #888780;
+        --teal-50: #04342C;
+        --teal-100: #085041;
+        --teal-400: #1D9E75;
+        --blue-50: #042C53;
+        --blue-600: #B5D4F4;
+        --blue-800: #E6F1FB;
+        --purple-50: #26215C;
+        --purple-600: #CEC BF6;
+        --amber-50: #412402;
+        --amber-600: #FAC775;
+        --green-50: #173404;
+        --green-600: #C0DD97;
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2.5rem 2rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: var(--teal-50);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--teal-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--teal-50);
+      flex-shrink: 0;
+      letter-spacing: 1px;
+    }
+
+    .hero-info { flex: 1; }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-600);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-objective {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 580px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 0.5px solid var(--border-mid);
+      border-radius: 999px;
+      padding: 5px 14px;
+      text-decoration: none;
+    }
+
+    .contact-pill svg {
+      width: 14px; height: 14px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ── GRID ─────────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 1.75rem 1.5rem 1.5rem; }
+      .hero-top { flex-direction: column; }
+      .hero-name { font-size: 24px; }
+    }
+
+    /* ── CARD ─────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .card-full {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── SECTION LABEL ────────────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label svg {
+      width: 15px; height: 15px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── DIVIDER ──────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 0.5px solid var(--border);
+      margin: 1.25rem 0;
+    }
+
+    /* ── EXPERIENCE ───────────────────────────── */
+    .exp-item:not(:last-child) {
+      padding-bottom: 1.25rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-role {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .exp-company {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--teal-600);
+      margin-bottom: 3px;
+    }
+
+    .exp-period {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── EDUCATION ────────────────────────────── */
+    .edu-item:not(:last-child) {
+      padding-bottom: 1.1rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .edu-degree {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .edu-school {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .edu-period {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--teal-50);
+      color: var(--teal-600);
+    }
+
+    /* ── SKILLS ───────────────────────────────── */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      font-size: 12.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 0.5px solid var(--border-mid);
+      color: var(--text-secondary);
+      background: var(--bg);
+    }
+
+    /* ── CERTIFICATIONS ───────────────────────── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cert-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-icon svg {
+      width: 16px; height: 16px;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cert-icon.bradesco { background: var(--blue-50); }
+    .cert-icon.bradesco svg { stroke: var(--blue-600); }
+    .cert-icon.uern { background: var(--green-50); }
+    .cert-icon.uern svg { stroke: var(--green-600); }
+    .cert-icon.unibrisa { background: var(--purple-50); }
+    .cert-icon.unibrisa svg { stroke: var(--purple-600); }
+    .cert-icon.enanp { background: var(--amber-50); }
+    .cert-icon.enanp svg { stroke: var(--amber-600); }
+
+    .cert-text {}
+    .cert-name {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 2px;
+    }
+
+    .cert-issuer {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ───────────────────────────────── */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .teal-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal-400);
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="avatar">MT</div>
+      <div class="hero-info">
+        <h1 class="hero-name">Mylene Thayna<br>de Lima Nunes</h1>
+        <p class="hero-title">Atendimento ao Cliente · Ciências Econômicas</p>
+      </div>
+    </div>
+
+    <p class="hero-objective">
+      Em busca de recolocação profissional, visando desenvolver atividades que contribuam para o crescimento da empresa — aplicando experiências adquiridas e mantendo abertura para novas oportunidades em diferentes áreas.
+    </p>
+
+    <div class="hero-contacts">
+      <a href="mailto:mylenethayna805@gmail.com" class="contact-pill">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        mylenethayna805@gmail.com
+      </a>
+      <a href="tel:+5584921442995" class="contact-pill">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 16.92z"/></svg>
+        (84) 92144-2995
+      </a>
+      <span class="contact-pill">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Coronel João Pessoa – RN
+      </span>
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <section class="card-full">
+    <div class="section-label">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Experiência Profissional
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-role">Agente de Fidelização</div>
+      <div class="exp-company">Brisanet Telecomunicações</div>
+      <div class="exp-period">Janeiro de 2025 — Fevereiro de 2026 · 1 ano e 2 meses</div>
+      <p class="exp-desc">
+        Atendimento aos clientes por meio de canais digitais, esclarecendo dúvidas sobre produtos e serviços da empresa. Acompanhamento de processos de fidelização com foco em entender as necessidades dos clientes para oferecer soluções personalizadas. Realização de pesquisas de satisfação e coleta de feedback para aprimorar continuamente a experiência do cliente.
+      </p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-role">Atendimento ao Cliente — Estágio Obrigatório</div>
+      <div class="exp-company">Casa dos Calçados Center</div>
+      <div class="exp-period">Agosto de 2022 — Dezembro de 2022 · 5 meses</div>
+      <p class="exp-desc">
+        Atendimento presencial e orientação sobre produtos e serviços disponíveis na loja. Apoio na organização de eventos promocionais para divulgação e atração de novos clientes. Gestão de estoque de calçados, limpeza e conservação do ambiente. Suporte à equipe em tarefas diversas com foco em agilidade e eficiência operacional.
+      </p>
+    </div>
+  </section>
+
+  <!-- EDU + SKILLS -->
+  <div class="grid-2">
+
+    <section class="card">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Educação
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-degree">Ciências Econômicas</div>
+        <div class="edu-school">Universidade do Estado do Rio Grande do Norte — UERN</div>
+        <div class="edu-period">2026 – 2030</div>
+        <span class="badge">Cursando</span>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-degree">Técnico em Comércio</div>
+        <div class="edu-school">E.E.E.P. Maria Célia Pinheiro Falcão</div>
+        <div class="edu-period">2020 – 2022</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Competências
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-tag">Boa comunicação</span>
+        <span class="skill-tag">Trabalho em equipe</span>
+        <span class="skill-tag">Aprendizado contínuo</span>
+        <span class="skill-tag">Orientação para metas</span>
+        <span class="skill-tag">Ética profissional</span>
+        <span class="skill-tag">Responsabilidade</span>
+        <span class="skill-tag">Processos operacionais</span>
+        <span class="skill-tag">Atendimento digital</span>
+        <span class="skill-tag">Fidelização de clientes</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <section class="card-full">
+    <div class="section-label">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      Certificações
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="cert-item">
+        <div class="cert-icon bradesco">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Segurança em Tecnologia da Informação</div>
+          <div class="cert-issuer">Fundação Bradesco</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon bradesco">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Excel na Prática</div>
+          <div class="cert-issuer">Fundação Bradesco</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon bradesco">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Introdução à Gestão de Projetos</div>
+          <div class="cert-issuer">Fundação Bradesco</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon uern">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Educação Financeira</div>
+          <div class="cert-issuer">UERN</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon unibrisa">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Abordagem e Demonstração</div>
+          <div class="cert-issuer">Unibrisa</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon unibrisa">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Produtividade em Vendas</div>
+          <div class="cert-issuer">Unibrisa</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon unibrisa">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Técnicas e Recursos</div>
+          <div class="cert-issuer">Unibrisa</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon enanp">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="cert-text">
+          <div class="cert-name">Análise de Negócios e Soluções baseadas em Dados</div>
+          <div class="cert-issuer">ENANP</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    Mylene Thayna de Lima Nunes
+    <span class="teal-dot"></span>
+    Coronel João Pessoa – RN
+    <span class="teal-dot"></span>
+    2026
+  </footer>
+
+</div>
+</body>
+</html>
